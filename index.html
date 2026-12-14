@@ -4,362 +4,310 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trisha & Sukanth | Christian Wedding Invitation</title>
+<meta name="theme-color" content="#373D42">
+<title>Trisha & Sukanth | Wedding Invitation</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --cream: #fff8f1;
-  --pink: #f3d8d3;
-  --rose: #963e46;
-  --gold: #c3974e;
-  --green: #52634a;
-  --dark: #3e4939;
-  --text: #59483e;
+  --onyx:#373D42;
+  --persian:#C18C5D;
+  --sand:#ECC8AF;
+  --sienna:#C34729;
+  --painted:#952210;
+  --ivory:#FBF6F0;
+  --ink:#303238;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"DM Sans",Arial,sans-serif;
+  --script:"Great Vibes",cursive;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--cream);
-  color: var(--text);
-  font-family: 'Montserrat', sans-serif;
-  line-height: 1.7;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{
+  margin:0;
+  color:var(--ink);
+  background:var(--ivory);
+  font-family:var(--sans);
+  line-height:1.7;
+  overflow-x:hidden;
 }
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 25px;
-  padding: 17px 10px;
-  background: #fffdf9;
-  border-bottom: 1px solid #ead9c9;
+a{color:inherit}
+.topline{
+  height:5px;
+  background:linear-gradient(90deg,var(--onyx),var(--persian),var(--sand),var(--sienna),var(--painted));
 }
-
-nav a {
-  color: var(--green);
-  text-decoration: none;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+.nav{
+  position:sticky;top:0;z-index:20;
+  display:flex;justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:clamp(14px,3vw,38px);
+  padding:16px 20px;
+  background:rgba(251,246,240,.94);
+  border-bottom:1px solid rgba(149,34,16,.22);
+  backdrop-filter:blur(14px);
 }
+.nav a{
+  text-decoration:none;text-transform:uppercase;
+  letter-spacing:2px;font-size:10px;font-weight:600;
+  color:var(--onyx);
+}
+.nav a:hover{color:var(--sienna)}
 
-.hero {
-  min-height: 90vh;
-  padding: 75px 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+.hero{
+  min-height:min(850px,calc(100svh - 55px));
+  display:grid;place-items:center;text-align:center;
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:90px 22px 100px;
   background:
-    linear-gradient(rgba(45,35,30,.40),rgba(45,35,30,.48)),
-    url("trisha-sukanth-wedding.png") center 35% / cover no-repeat;
-  color: white;
+    linear-gradient(135deg,rgba(55,61,66,.91),rgba(55,61,66,.72) 52%,rgba(149,34,16,.58)),
+    url("trisha-sukanth-wedding.png") center 38%/cover no-repeat;
+  color:#fff8f1;
+}
+.hero::before,.hero::after{
+  content:"";position:absolute;z-index:-1;
+  border:1px solid rgba(236,200,175,.42);
+  border-radius:50%;width:min(78vw,720px);
+  aspect-ratio:1;pointer-events:none;
+}
+.hero::after{
+  width:min(88vw,820px);
+  border-color:rgba(193,140,93,.28);
+}
+.hero-inner{
+  width:min(760px,100%);
+  padding:clamp(28px,5vw,58px);
+  border:1px solid rgba(236,200,175,.7);
+  background:rgba(35,39,43,.35);
+  box-shadow:0 24px 90px rgba(0,0,0,.2);
+  backdrop-filter:blur(5px);
+}
+.cross{
+  color:var(--sand);font-family:var(--serif);
+  font-size:52px;line-height:1;
+}
+.eyebrow{
+  margin:17px 0 12px;text-transform:uppercase;
+  letter-spacing:5px;font-size:10px;font-weight:500;
+}
+.hero h1{
+  margin:0;
+  font:400 clamp(70px,12vw,126px)/.92 var(--script);
+  color:#fff4ec;
+}
+.amp{color:var(--persian);font:500 40px var(--serif);margin:5px 0}
+.hero-date{
+  display:inline-block;margin-top:34px;padding:9px 25px;
+  border-top:1px solid var(--persian);
+  border-bottom:1px solid var(--persian);
+  color:#fff3e8;font:500 clamp(17px,3vw,24px) var(--serif);
+  letter-spacing:4px;
+}
+.hero-place{
+  margin-top:15px;text-transform:uppercase;
+  letter-spacing:3px;font-size:10px;
+}
+.scroll-note{
+  position:absolute;bottom:24px;left:50%;
+  transform:translateX(-50%);
+  font-size:9px;letter-spacing:3px;
+  text-transform:uppercase;color:#f6dfcf;
+}
+.scroll-note::after{
+  content:"";display:block;width:1px;height:28px;
+  margin:9px auto 0;background:var(--persian);
 }
 
-.hero-content {
-  padding: 35px 20px;
-  background: rgba(40,30,25,.20);
-  border: 1px solid rgba(255,255,255,.5);
-  max-width: 650px;
-  width: 100%;
+.section{
+  padding:clamp(70px,10vw,120px) 22px;
+  text-align:center;
+}
+.section-inner{width:min(980px,100%);margin:0 auto}
+.kicker{
+  color:var(--sienna);font-size:10px;
+  text-transform:uppercase;letter-spacing:4px;font-weight:600;
+}
+h2{
+  margin:10px 0 16px;color:var(--onyx);
+  font:500 clamp(40px,6vw,64px)/1.05 var(--serif);
+}
+.script-line{
+  color:var(--painted);
+  font:400 clamp(35px,6vw,52px)/1.2 var(--script);
+}
+.intro-copy{
+  max-width:690px;margin:20px auto 0;
+  color:#635b55;
+  font:400 clamp(19px,2.7vw,23px)/1.65 var(--serif);
+}
+.ornament{
+  display:flex;justify-content:center;align-items:center;
+  gap:13px;margin:25px auto;color:var(--persian);
+}
+.ornament::before,.ornament::after{
+  content:"";width:54px;height:1px;background:var(--persian);
+}
+.ornament span{font-size:17px}
+
+.verse{
+  background:var(--sand);padding:48px 20px;
+  text-align:center;color:var(--painted);
+}
+.verse blockquote{
+  max-width:800px;margin:0 auto;
+  font:400 clamp(32px,5vw,49px)/1.2 var(--script);
+}
+.verse p{
+  margin:12px 0 0;color:var(--onyx);
+  text-transform:uppercase;letter-spacing:3px;font-size:10px;
 }
 
-.cross {
-  color: #f5d49b;
-  font-size: 45px;
-  line-height: 1.2;
-  font-family: Georgia, serif;
+.countdown-section{
+  background:var(--onyx);color:#fff7ef;
+  padding:72px 20px;text-align:center;
+}
+.countdown-section h2{color:#fff7ef}
+.countdown-section .kicker{color:var(--sand)}
+.countdown{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:12px;margin:30px auto 0;
+}
+.count-box{
+  min-width:105px;padding:18px 15px 15px;
+  border:1px solid rgba(236,200,175,.55);
+  background:rgba(255,255,255,.035);
+}
+.count-box strong{
+  display:block;color:var(--sand);
+  font:500 43px/1 var(--serif);
+}
+.count-box span{
+  display:block;margin-top:8px;color:#f5e6db;
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
 }
 
-.hero .eyebrow {
-  font-size: 11px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin: 15px 0;
+.couple-section{background:#fffaf5}
+.photo-frame{
+  position:relative;width:min(530px,100%);
+  margin:36px auto 0;padding:12px;background:#fff;
+  border:1px solid var(--persian);
+  box-shadow:0 22px 65px rgba(55,61,66,.13);
+}
+.photo-frame::before{
+  content:"";position:absolute;inset:5px;
+  border:1px solid rgba(193,140,93,.55);
+  pointer-events:none;
+}
+.photo-frame img{
+  display:block;width:100%;height:auto;
+  max-height:690px;object-fit:cover;
+}
+.photo-caption{padding:20px 10px 8px}
+.photo-caption .script-line{font-size:45px}
+.photo-caption p{
+  margin:3px 0 0;color:#77716C;
+  font:400 17px var(--serif);
 }
 
-.hero h1 {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(65px, 12vw, 105px);
-  font-weight: 400;
-  line-height: 1.15;
+.wedding-section{
+  background:linear-gradient(145deg,#f4e1d3,#fbf6f0 55%,#efd4c0);
+}
+.event-card{
+  width:min(680px,100%);margin:34px auto 0;
+  padding:clamp(28px,5vw,52px);
+  background:rgba(255,250,245,.78);
+  border:1px solid var(--persian);
+  outline:1px solid rgba(193,140,93,.35);
+  outline-offset:6px;
+}
+.event-cross{color:var(--sienna);font:400 42px var(--serif)}
+.event-card h3{
+  margin:7px 0;color:var(--onyx);
+  font:500 34px var(--serif);
+}
+.event-date{
+  color:var(--painted);font:600 15px var(--sans);
+  letter-spacing:3px;margin:14px 0;
+}
+.event-card p{
+  margin:4px 0;color:#625a55;
+  font:400 20px var(--serif);
 }
 
-.hero .and {
-  color: #f4d49c;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 40px;
+.venue-section{background:var(--ivory)}
+.venue-card{
+  width:min(700px,100%);margin:34px auto 0;
+  padding:42px 24px;border:1px solid rgba(149,34,16,.22);
+  background:#fffaf5;
+  box-shadow:0 16px 45px rgba(55,61,66,.07);
 }
-
-.hero .date {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 24px;
-  letter-spacing: 3px;
-  margin-top: 25px;
+.venue-card h3{
+  margin:5px 0;color:var(--onyx);
+  font:500 38px var(--serif);
 }
-
-.hero .place {
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-top: 8px;
-  text-transform: uppercase;
+.venue-card p{
+  margin:5px 0;color:#77716C;
+  font:400 19px var(--serif);
 }
-
-.section {
-  padding: 75px 20px;
-  text-align: center;
+.map-link{
+  display:inline-block;margin-top:22px;padding:12px 24px;
+  background:var(--painted);color:#fff8f1;
+  text-decoration:none;text-transform:uppercase;
+  letter-spacing:2px;font-size:10px;
+  transition:background .2s,transform .2s;
 }
+.map-link:hover{background:var(--onyx);transform:translateY(-2px)}
 
-.label {
-  color: var(--rose);
-  font-size: 10px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
+.closing{
+  position:relative;overflow:hidden;padding:100px 22px;
+  text-align:center;color:#fff8f1;background:var(--painted);
 }
-
-h2 {
-  color: var(--green);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(38px, 7vw, 55px);
-  font-weight: 500;
-  line-height: 1.2;
+.closing::before{
+  content:"";position:absolute;inset:16px;
+  border:1px solid rgba(236,200,175,.5);
+  pointer-events:none;
 }
-
-.script {
-  color: var(--rose);
-  font-family: 'Great Vibes', cursive;
-  font-size: 38px;
-  margin-top: 20px;
+.closing .cross{color:var(--sand)}
+.closing h2{
+  color:#fff8f1;font:400 clamp(65px,11vw,100px)/1.1 var(--script);
 }
-
-.intro {
-  max-width: 680px;
-  margin: 22px auto 0;
-  color: var(--text);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 23px;
+.closing p{
+  max-width:650px;margin:12px auto;color:#f8e4d7;
+  font:400 20px/1.7 var(--serif);
 }
-
-.verse {
-  background: #f5e5e1;
-  padding: 45px 20px;
-  text-align: center;
+.closing .script-line{color:var(--sand);margin-top:25px}
+footer{
+  padding:25px 15px;text-align:center;
+  background:var(--onyx);color:#f5e6db;
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
 }
+footer span{color:var(--sand)}
 
-.verse blockquote {
-  color: var(--rose);
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(30px, 6vw, 45px);
+@media(max-width:650px){
+  .nav{gap:13px;padding:13px 8px}
+  .nav a{font-size:8px;letter-spacing:1.2px}
+  .hero{min-height:88svh;padding:65px 16px 85px;background-position:center 35%}
+  .hero-inner{padding:34px 17px}
+  .hero-date{letter-spacing:2px;padding-inline:13px}
+  .count-box{min-width:76px;padding:14px 8px}
+  .count-box strong{font-size:35px}
+  .section{padding:68px 17px}
+  .photo-frame{padding:8px}
+  .event-card,.venue-card{padding:30px 18px}
 }
-
-.verse p {
-  margin-top: 10px;
-  color: var(--green);
-  font-size: 11px;
-  letter-spacing: 3px;
-}
-
-.countdown-section {
-  background: var(--dark);
-  color: white;
-  padding: 60px 20px;
-  text-align: center;
-}
-
-.countdown-section h2 { color: white; }
-
-.countdown {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 25px;
-}
-
-.count-box {
-  min-width: 85px;
-  border: 1px solid #c9a66d;
-  padding: 13px;
-}
-
-.count-box strong {
-  display: block;
-  color: #f4d49c;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 36px;
-  font-weight: 500;
-}
-
-.count-box span {
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.couple-section { background: #fffdf9; }
-
-.couple-photo {
-  max-width: 620px;
-  margin: 35px auto 0;
-  padding: 12px;
-  background: white;
-  border: 2px solid var(--gold);
-  box-shadow: 0 12px 35px #00000015;
-}
-
-.couple-photo img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.couple-caption {
-  padding: 20px 10px;
-}
-
-.couple-caption h3 {
-  font-family: 'Great Vibes', cursive;
-  color: var(--rose);
-  font-size: 44px;
-  font-weight: 400;
-}
-
-.events {
-  background: #f7eee8;
-}
-
-.event-card {
-  max-width: 620px;
-  margin: 35px auto 0;
-  padding: 38px 25px;
-  background: #fffdf9;
-  border: 1px solid #d9bd91;
-  box-shadow: 0 10px 30px #0000000c;
-}
-
-.event-cross {
-  color: var(--gold);
-  font-size: 38px;
-}
-
-.event-card h3 {
-  color: var(--rose);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 39px;
-  font-weight: 500;
-  margin: 12px 0;
-}
-
-.event-date {
-  color: var(--green);
-  font-size: 12px;
-  letter-spacing: 3px;
-  font-weight: 500;
-}
-
-.event-card p {
-  margin-top: 12px;
-  color: var(--text);
-  font-size: 14px;
-}
-
-.venue-card {
-  max-width: 600px;
-  margin: 35px auto 0;
-  padding: 35px 20px;
-  background: white;
-  border: 1px solid #e3d1bd;
-}
-
-.venue-card h3 {
-  color: var(--green);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 34px;
-  font-weight: 500;
-}
-
-.venue-card p {
-  color: var(--text);
-  font-size: 13px;
-}
-
-.map-link {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 12px 25px;
-  background: var(--green);
-  color: white;
-  text-decoration: none;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.thank-you {
-  padding: 100px 20px;
-  text-align: center;
-  background:
-    linear-gradient(rgba(255,248,241,.91),rgba(255,248,241,.94)),
-    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=85")
-    center / cover no-repeat;
-}
-
-.thank-you .cross {
-  color: var(--gold);
-  font-size: 42px;
-}
-
-.thank-you h2 {
-  color: var(--rose);
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(65px, 12vw, 95px);
-  font-weight: 400;
-}
-
-.thank-you p {
-  max-width: 600px;
-  margin: 20px auto;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 23px;
-}
-
-.thank-you .names {
-  color: var(--rose);
-  font-family: 'Great Vibes', cursive;
-  font-size: 39px;
-}
-
-footer {
-  background: var(--dark);
-  color: white;
-  text-align: center;
-  padding: 30px 15px;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-@media(max-width: 600px) {
-  nav { gap: 13px; }
-  nav a { font-size: 9px; }
-  .hero { min-height: 78vh; }
-  .section { padding: 60px 16px; }
-  .count-box { min-width: 70px; }
-  .event-card { padding: 30px 15px; }
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 
 <body>
+<div class="topline"></div>
 
-<nav>
+<nav class="nav" aria-label="Main navigation">
   <a href="#home">Home</a>
   <a href="#invitation">Invitation</a>
   <a href="#couple">The Couple</a>
@@ -368,117 +316,104 @@ footer {
   <a href="#thanks">Thank You</a>
 </nav>
 
-<!-- CHRISTIAN WEDDING COVER -->
 <header class="hero" id="home">
-  <div class="hero-content">
+  <div class="hero-inner">
     <div class="cross">✝</div>
     <div class="eyebrow">By the grace of God</div>
     <h1>Trisha</h1>
-    <div class="and">&</div>
+    <div class="amp">&</div>
     <h1>Sukanth</h1>
-    <div class="date">25 FEBRUARY 2027</div>
-    <div class="place">CLC Church · Vizag</div>
+    <div class="hero-date">25 FEBRUARY 2027</div>
+    <div class="hero-place">Holy Matrimony · CLC Church · Vizag</div>
   </div>
+  <div class="scroll-note">Scroll to explore</div>
 </header>
 
-<!-- BIBLE VERSE -->
 <section class="verse">
   <blockquote>“Love is patient, love is kind.”</blockquote>
-  <p>1 CORINTHIANS 13:4</p>
+  <p>1 Corinthians 13:4</p>
 </section>
 
-<!-- INVITATION -->
 <section class="section" id="invitation">
-  <div class="label">A blessed beginning</div>
-  <h2>With the Blessings of God</h2>
-  <p class="intro">
-    By the grace of Almighty God and with the love and blessings
-    of our families, we joyfully invite you to witness and celebrate
-    the Holy Matrimony of
-  </p>
-  <div class="script">Trisha & Sukanth</div>
-  <p class="intro">
-    Your presence, prayers and blessings will make our special day
-    even more meaningful.
-  </p>
+  <div class="section-inner">
+    <div class="kicker">A blessed beginning</div>
+    <h2>With the Blessings of God</h2>
+    <div class="ornament"><span>✦</span></div>
+    <p class="intro-copy">
+      By the grace of Almighty God and with the love and blessings of our families,
+      we joyfully invite you to witness and celebrate the Holy Matrimony of
+    </p>
+    <div class="script-line">Trisha & Sukanth</div>
+    <p class="intro-copy">
+      Your presence, prayers and blessings will make our special day even more meaningful.
+    </p>
+  </div>
 </section>
 
-<!-- COUNTDOWN -->
 <section class="countdown-section">
+  <div class="kicker">The day is drawing near</div>
   <h2>Counting Down to Our Forever</h2>
   <div class="countdown">
-    <div class="count-box">
-      <strong id="days">00</strong><span>Days</span>
-    </div>
-    <div class="count-box">
-      <strong id="hours">00</strong><span>Hours</span>
-    </div>
-    <div class="count-box">
-      <strong id="minutes">00</strong><span>Minutes</span>
-    </div>
-    <div class="count-box">
-      <strong id="seconds">00</strong><span>Seconds</span>
-    </div>
+    <div class="count-box"><strong id="days">00</strong><span>Days</span></div>
+    <div class="count-box"><strong id="hours">00</strong><span>Hours</span></div>
+    <div class="count-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+    <div class="count-box"><strong id="seconds">00</strong><span>Seconds</span></div>
   </div>
 </section>
 
-<!-- REAL COUPLE PICTURE -->
 <section class="section couple-section" id="couple">
-  <div class="label">The couple</div>
-  <h2>Meet Trisha & Sukanth</h2>
-
-  <div class="couple-photo">
-    <img
-      src="trisha-sukanth-wedding.png"
-      alt="Trisha and Sukanth"
-    >
-    <div class="couple-caption">
-      <h3>Trisha & Sukanth</h3>
-      <p>United in love, blessed by God</p>
+  <div class="section-inner">
+    <div class="kicker">The couple</div>
+    <h2>Meet Trisha & Sukanth</h2>
+    <div class="ornament"><span>♡</span></div>
+    <div class="photo-frame">
+      <img src="trisha-sukanth-wedding.png"
+           alt="Trisha and Sukanth together" loading="lazy">
+      <div class="photo-caption">
+        <div class="script-line">Trisha & Sukanth</div>
+        <p>Two hearts. One promise. A lifetime blessed by God.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ONLY WEDDING EVENT -->
-<section class="section events" id="wedding">
-  <div class="label">Our special day</div>
-  <h2>Holy Matrimony</h2>
-  <p class="intro">
-    Two lives, two hearts, joined together in God's love.
-    We invite you to share in the joy of our wedding ceremony.
-  </p>
-
-  <div class="event-card">
-    <div class="event-cross">✝</div>
-    <h3>Wedding Ceremony</h3>
-    <div class="event-date">25 FEBRUARY 2027</div>
-    <p>Holy Matrimony</p>
-    <p>CLC Church, Vizag</p>
+<section class="section wedding-section" id="wedding">
+  <div class="section-inner">
+    <div class="kicker">Our special day</div>
+    <h2>Holy Matrimony</h2>
+    <p class="intro-copy">
+      Two lives, two hearts, joined together in God's love.
+      We invite you to share in the joy of our wedding ceremony.
+    </p>
+    <div class="event-card">
+      <div class="event-cross">✝</div>
+      <h3>Wedding Ceremony</h3>
+      <div class="event-date">25 FEBRUARY 2027</div>
+      <p>Holy Matrimony</p>
+      <p>CLC Church, Vizag</p>
+    </div>
   </div>
 </section>
 
-<!-- CHURCH VENUE -->
-<section class="section" id="venue">
-  <div class="label">Join us in celebration</div>
-  <h2>The Wedding Venue</h2>
-
-  <div class="venue-card">
-    <div class="event-cross">✝</div>
-    <h3>CLC Church</h3>
-    <p>Visakhapatnam, Andhra Pradesh</p>
-    <p>25 February 2027</p>
-
-    <a
-      class="map-link"
-      href="https://www.google.com/maps/search/?api=1&query=CLC+Church+Visakhapatnam"
-      target="_blank"
-      rel="noopener noreferrer"
-    >View Church Location</a>
+<section class="section venue-section" id="venue">
+  <div class="section-inner">
+    <div class="kicker">Join us in celebration</div>
+    <h2>The Wedding Venue</h2>
+    <div class="venue-card">
+      <div class="event-cross">✝</div>
+      <h3>CLC Church</h3>
+      <p>Visakhapatnam, Andhra Pradesh</p>
+      <p>25 February 2027</p>
+      <a class="map-link"
+         href="https://www.google.com/maps/search/?api=1&query=CLC+Church+Visakhapatnam"
+         target="_blank" rel="noopener noreferrer">
+         View Church Location ↗
+      </a>
+    </div>
   </div>
 </section>
 
-<!-- THANK YOU -->
-<section class="thank-you" id="thanks">
+<section class="closing" id="thanks">
   <div class="cross">✝</div>
   <h2>Thank You</h2>
   <p>
@@ -486,40 +421,42 @@ footer {
     Your prayers, love and blessings mean so much to us.
     May God bless you always.
   </p>
-  <div class="names">With love, Trisha & Sukanth</div>
-  <p>25 FEBRUARY 2027 · VIZAG</p>
+  <div class="script-line">With love, Trisha & Sukanth</div>
+  <p>25 February 2027 · Vizag</p>
 </section>
 
-<footer>
-  TRISHA WEDS SUKANTH · 25 FEBRUARY 2027
-  <div style="font-size:20px; margin-top:10px;">♡</div>
-</footer>
+<footer>Trisha weds Sukanth <span>♥</span> 25 February 2027</footer>
 
 <script>
 const weddingDate = new Date("2027-02-25T09:00:00+05:30").getTime();
 
+const units = {
+  days: document.getElementById("days"),
+  hours: document.getElementById("hours"),
+  minutes: document.getElementById("minutes"),
+  seconds: document.getElementById("seconds")
+};
+
 function updateCountdown() {
-  const now = new Date().getTime();
-  const distance = weddingDate - now;
+  const distance = weddingDate - Date.now();
 
   if (distance <= 0) {
-    ["days", "hours", "minutes", "seconds"].forEach(id => {
-      document.getElementById(id).textContent = "00";
-    });
+    Object.values(units).forEach(el => el.textContent = "00");
     return;
   }
 
-  document.getElementById("days").textContent =
-    Math.floor(distance / (1000 * 60 * 60 * 24));
+  units.days.textContent = Math.floor(distance / 86400000);
+  units.hours.textContent = String(
+    Math.floor((distance / 3600000) % 24)
+  ).padStart(2, "0");
 
-  document.getElementById("hours").textContent =
-    String(Math.floor((distance / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+  units.minutes.textContent = String(
+    Math.floor((distance / 60000) % 60)
+  ).padStart(2, "0");
 
-  document.getElementById("minutes").textContent =
-    String(Math.floor((distance / (1000 * 60)) % 60)).padStart(2, "0");
-
-  document.getElementById("seconds").textContent =
-    String(Math.floor((distance / 1000) % 60)).padStart(2, "0");
+  units.seconds.textContent = String(
+    Math.floor((distance / 1000) % 60)
+  ).padStart(2, "0");
 }
 
 updateCountdown();
