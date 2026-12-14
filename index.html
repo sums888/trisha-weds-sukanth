@@ -20,14 +20,16 @@
   --painted:#952210;
   --ivory:#FBF6F0;
   --ink:#303238;
+  --muted:#77716C;
+  --line:rgba(149,34,16,.22);
   --serif:"Cormorant Garamond",Georgia,serif;
   --sans:"DM Sans",Arial,sans-serif;
   --script:"Great Vibes",cursive;
 }
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:82px}
-body{
+* {box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:82px}
+body {
   margin:0;
   color:var(--ink);
   background:var(--ivory);
@@ -35,48 +37,73 @@ body{
   line-height:1.7;
   overflow-x:hidden;
 }
-a{color:inherit}
-.topline{
+a {color:inherit}
+
+.topline {
   height:5px;
   background:linear-gradient(90deg,var(--onyx),var(--persian),var(--sand),var(--sienna),var(--painted));
 }
-.nav{
-  position:sticky;top:0;z-index:20;
-  display:flex;justify-content:center;align-items:center;
-  flex-wrap:wrap;gap:clamp(14px,3vw,38px);
+
+.nav {
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(14px,3vw,38px);
   padding:16px 20px;
   background:rgba(251,246,240,.94);
-  border-bottom:1px solid rgba(149,34,16,.22);
+  border-bottom:1px solid var(--line);
   backdrop-filter:blur(14px);
 }
-.nav a{
-  text-decoration:none;text-transform:uppercase;
-  letter-spacing:2px;font-size:10px;font-weight:600;
+.nav a {
+  text-decoration:none;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:10px;
+  font-weight:600;
   color:var(--onyx);
+  transition:color .25s ease;
 }
-.nav a:hover{color:var(--sienna)}
+.nav a:hover {color:var(--sienna)}
 
-.hero{
+/* FIRST SLIDE - COUPLE PHOTO BACKGROUND */
+.hero {
   min-height:min(850px,calc(100svh - 55px));
-  display:grid;place-items:center;text-align:center;
-  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
   padding:90px 22px 100px;
   background:
-    linear-gradient(135deg,rgba(55,61,66,.91),rgba(55,61,66,.72) 52%,rgba(149,34,16,.58)),
-    url("trisha-sukanth-wedding.png") center 38%/cover no-repeat;
+    linear-gradient(
+      135deg,
+      rgba(55,61,66,.91),
+      rgba(55,61,66,.72) 52%,
+      rgba(149,34,16,.58)
+    ),
+    url("./image_cbf891b%20%281%29.jpg") center 38% / cover no-repeat;
   color:#fff8f1;
 }
-.hero::before,.hero::after{
-  content:"";position:absolute;z-index:-1;
+
+.hero::before,.hero::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
   border:1px solid rgba(236,200,175,.42);
-  border-radius:50%;width:min(78vw,720px);
-  aspect-ratio:1;pointer-events:none;
+  border-radius:50%;
+  width:min(78vw,720px);
+  aspect-ratio:1;
 }
-.hero::after{
+.hero::after {
   width:min(88vw,820px);
   border-color:rgba(193,140,93,.28);
 }
-.hero-inner{
+.hero-inner {
   width:min(760px,100%);
   padding:clamp(28px,5vw,58px);
   border:1px solid rgba(236,200,175,.7);
@@ -84,227 +111,340 @@ a{color:inherit}
   box-shadow:0 24px 90px rgba(0,0,0,.2);
   backdrop-filter:blur(5px);
 }
-.cross{
-  color:var(--sand);font-family:var(--serif);
-  font-size:52px;line-height:1;
+.cross {
+  color:var(--sand);
+  font-family:var(--serif);
+  font-size:52px;
+  line-height:1;
 }
-.eyebrow{
-  margin:17px 0 12px;text-transform:uppercase;
-  letter-spacing:5px;font-size:10px;font-weight:500;
+.eyebrow {
+  margin:17px 0 12px;
+  text-transform:uppercase;
+  letter-spacing:5px;
+  font-size:10px;
+  font-weight:500;
 }
-.hero h1{
+.hero h1 {
   margin:0;
   font:400 clamp(70px,12vw,126px)/.92 var(--script);
   color:#fff4ec;
 }
-.amp{color:var(--persian);font:500 40px var(--serif);margin:5px 0}
-.hero-date{
-  display:inline-block;margin-top:34px;padding:9px 25px;
+.amp {
+  color:var(--persian);
+  font:500 40px var(--serif);
+  margin:5px 0;
+}
+.hero-date {
+  display:inline-block;
+  margin-top:34px;
+  padding:9px 25px;
   border-top:1px solid var(--persian);
   border-bottom:1px solid var(--persian);
-  color:#fff3e8;font:500 clamp(17px,3vw,24px) var(--serif);
+  color:#fff3e8;
+  font:500 clamp(17px,3vw,24px) var(--serif);
   letter-spacing:4px;
 }
-.hero-place{
-  margin-top:15px;text-transform:uppercase;
-  letter-spacing:3px;font-size:10px;
+.hero-place {
+  margin-top:15px;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:10px;
 }
-.scroll-note{
-  position:absolute;bottom:24px;left:50%;
+.scroll-note {
+  position:absolute;
+  bottom:24px;
+  left:50%;
   transform:translateX(-50%);
-  font-size:9px;letter-spacing:3px;
-  text-transform:uppercase;color:#f6dfcf;
+  font-size:9px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#f6dfcf;
 }
-.scroll-note::after{
-  content:"";display:block;width:1px;height:28px;
-  margin:9px auto 0;background:var(--persian);
+.scroll-note::after {
+  content:"";
+  display:block;
+  width:1px;
+  height:28px;
+  margin:9px auto 0;
+  background:var(--persian);
 }
 
-.section{
+.section {
   padding:clamp(70px,10vw,120px) 22px;
   text-align:center;
 }
-.section-inner{width:min(980px,100%);margin:0 auto}
-.kicker{
-  color:var(--sienna);font-size:10px;
-  text-transform:uppercase;letter-spacing:4px;font-weight:600;
+.section-inner {
+  width:min(980px,100%);
+  margin:0 auto;
 }
-h2{
-  margin:10px 0 16px;color:var(--onyx);
+.kicker {
+  color:var(--sienna);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-weight:600;
+}
+h2 {
+  margin:10px 0 16px;
+  color:var(--onyx);
   font:500 clamp(40px,6vw,64px)/1.05 var(--serif);
 }
-.script-line{
+.script-line {
   color:var(--painted);
   font:400 clamp(35px,6vw,52px)/1.2 var(--script);
 }
-.intro-copy{
-  max-width:690px;margin:20px auto 0;
+.intro-copy {
+  max-width:690px;
+  margin:20px auto 0;
   color:#635b55;
   font:400 clamp(19px,2.7vw,23px)/1.65 var(--serif);
 }
-.ornament{
-  display:flex;justify-content:center;align-items:center;
-  gap:13px;margin:25px auto;color:var(--persian);
+.ornament {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:13px;
+  margin:25px auto;
+  color:var(--persian);
 }
-.ornament::before,.ornament::after{
-  content:"";width:54px;height:1px;background:var(--persian);
+.ornament::before,.ornament::after {
+  content:"";
+  width:54px;
+  height:1px;
+  background:var(--persian);
 }
-.ornament span{font-size:17px}
+.ornament span {font-size:17px}
 
-.verse{
-  background:var(--sand);padding:48px 20px;
-  text-align:center;color:var(--painted);
+/* BIBLE VERSE */
+.verse {
+  background:var(--sand);
+  padding:48px 20px;
+  text-align:center;
+  color:var(--painted);
 }
-.verse blockquote{
-  max-width:800px;margin:0 auto;
+.verse blockquote {
+  max-width:800px;
+  margin:0 auto;
   font:400 clamp(32px,5vw,49px)/1.2 var(--script);
 }
-.verse p{
-  margin:12px 0 0;color:var(--onyx);
-  text-transform:uppercase;letter-spacing:3px;font-size:10px;
+.verse p {
+  margin:12px 0 0;
+  color:var(--onyx);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:10px;
 }
 
-.countdown-section{
-  background:var(--onyx);color:#fff7ef;
-  padding:72px 20px;text-align:center;
+/* COUNTDOWN */
+.countdown-section {
+  background:var(--onyx);
+  color:#fff7ef;
+  padding:72px 20px;
+  text-align:center;
 }
-.countdown-section h2{color:#fff7ef}
-.countdown-section .kicker{color:var(--sand)}
-.countdown{
-  display:flex;justify-content:center;flex-wrap:wrap;
-  gap:12px;margin:30px auto 0;
+.countdown-section h2 {color:#fff7ef}
+.countdown-section .kicker {color:var(--sand)}
+.countdown {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:30px auto 0;
 }
-.count-box{
-  min-width:105px;padding:18px 15px 15px;
+.count-box {
+  min-width:105px;
+  padding:18px 15px 15px;
   border:1px solid rgba(236,200,175,.55);
   background:rgba(255,255,255,.035);
 }
-.count-box strong{
-  display:block;color:var(--sand);
+.count-box strong {
+  display:block;
+  color:var(--sand);
   font:500 43px/1 var(--serif);
 }
-.count-box span{
-  display:block;margin-top:8px;color:#f5e6db;
-  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+.count-box span {
+  display:block;
+  margin-top:8px;
+  color:#f5e6db;
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
 }
 
-.couple-section{background:#fffaf5}
-.photo-frame{
-  position:relative;width:min(530px,100%);
-  margin:36px auto 0;padding:12px;background:#fff;
+/* COUPLE PHOTO */
+.couple-section {background:#fffaf5}
+.photo-frame {
+  position:relative;
+  width:min(530px,100%);
+  margin:36px auto 0;
+  padding:12px;
+  background:#fff;
   border:1px solid var(--persian);
   box-shadow:0 22px 65px rgba(55,61,66,.13);
 }
-.photo-frame::before{
-  content:"";position:absolute;inset:5px;
+.photo-frame::before {
+  content:"";
+  position:absolute;
+  inset:5px;
   border:1px solid rgba(193,140,93,.55);
   pointer-events:none;
 }
-.photo-frame img{
-  display:block;width:100%;height:auto;
-  max-height:690px;object-fit:cover;
+.photo-frame img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:690px;
+  object-fit:cover;
 }
-.photo-caption{padding:20px 10px 8px}
-.photo-caption .script-line{font-size:45px}
-.photo-caption p{
-  margin:3px 0 0;color:#77716C;
+.photo-caption {padding:20px 10px 8px}
+.photo-caption .script-line {font-size:45px}
+.photo-caption p {
+  margin:3px 0 0;
+  color:var(--muted);
   font:400 17px var(--serif);
 }
 
-.wedding-section{
+/* WEDDING */
+.wedding-section {
   background:linear-gradient(145deg,#f4e1d3,#fbf6f0 55%,#efd4c0);
 }
-.event-card{
-  width:min(680px,100%);margin:34px auto 0;
+.event-card {
+  width:min(680px,100%);
+  margin:34px auto 0;
   padding:clamp(28px,5vw,52px);
   background:rgba(255,250,245,.78);
   border:1px solid var(--persian);
   outline:1px solid rgba(193,140,93,.35);
   outline-offset:6px;
 }
-.event-cross{color:var(--sienna);font:400 42px var(--serif)}
-.event-card h3{
-  margin:7px 0;color:var(--onyx);
+.event-cross {
+  color:var(--sienna);
+  font:400 42px var(--serif);
+}
+.event-card h3 {
+  margin:7px 0;
+  color:var(--onyx);
   font:500 34px var(--serif);
 }
-.event-date{
-  color:var(--painted);font:600 15px var(--sans);
-  letter-spacing:3px;margin:14px 0;
+.event-date {
+  color:var(--painted);
+  font:600 15px var(--sans);
+  letter-spacing:3px;
+  margin:14px 0;
 }
-.event-card p{
-  margin:4px 0;color:#625a55;
+.event-card p {
+  margin:4px 0;
+  color:#625a55;
   font:400 20px var(--serif);
 }
 
-.venue-section{background:var(--ivory)}
-.venue-card{
-  width:min(700px,100%);margin:34px auto 0;
-  padding:42px 24px;border:1px solid rgba(149,34,16,.22);
+/* EXACT VENUE LOCATION */
+.venue-section {background:var(--ivory)}
+.venue-card {
+  width:min(700px,100%);
+  margin:34px auto 0;
+  padding:42px 24px;
+  border:1px solid var(--line);
   background:#fffaf5;
   box-shadow:0 16px 45px rgba(55,61,66,.07);
 }
-.venue-card h3{
-  margin:5px 0;color:var(--onyx);
+.venue-card h3 {
+  margin:5px 0;
+  color:var(--onyx);
   font:500 38px var(--serif);
 }
-.venue-card p{
-  margin:5px 0;color:#77716C;
+.venue-card p {
+  margin:5px 0;
+  color:var(--muted);
   font:400 19px var(--serif);
 }
-.map-link{
-  display:inline-block;margin-top:22px;padding:12px 24px;
-  background:var(--painted);color:#fff8f1;
-  text-decoration:none;text-transform:uppercase;
-  letter-spacing:2px;font-size:10px;
+.map-link {
+  display:inline-block;
+  margin-top:22px;
+  padding:12px 24px;
+  background:var(--painted);
+  color:#fff8f1;
+  text-decoration:none;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:10px;
   transition:background .2s,transform .2s;
 }
-.map-link:hover{background:var(--onyx);transform:translateY(-2px)}
-
-.closing{
-  position:relative;overflow:hidden;padding:100px 22px;
-  text-align:center;color:#fff8f1;background:var(--painted);
+.map-link:hover {
+  background:var(--onyx);
+  transform:translateY(-2px);
 }
-.closing::before{
-  content:"";position:absolute;inset:16px;
+
+/* THANK YOU */
+.closing {
+  position:relative;
+  overflow:hidden;
+  padding:100px 22px;
+  text-align:center;
+  color:#fff8f1;
+  background:var(--painted);
+}
+.closing::before {
+  content:"";
+  position:absolute;
+  inset:16px;
   border:1px solid rgba(236,200,175,.5);
   pointer-events:none;
 }
-.closing .cross{color:var(--sand)}
-.closing h2{
-  color:#fff8f1;font:400 clamp(65px,11vw,100px)/1.1 var(--script);
+.closing .cross {color:var(--sand)}
+.closing h2 {
+  color:#fff8f1;
+  font:400 clamp(65px,11vw,100px)/1.1 var(--script);
 }
-.closing p{
-  max-width:650px;margin:12px auto;color:#f8e4d7;
+.closing p {
+  max-width:650px;
+  margin:12px auto;
+  color:#f8e4d7;
   font:400 20px/1.7 var(--serif);
 }
-.closing .script-line{color:var(--sand);margin-top:25px}
-footer{
-  padding:25px 15px;text-align:center;
-  background:var(--onyx);color:#f5e6db;
-  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+.closing .script-line {
+  color:var(--sand);
+  margin-top:25px;
 }
-footer span{color:var(--sand)}
+footer {
+  padding:25px 15px;
+  text-align:center;
+  background:var(--onyx);
+  color:#f5e6db;
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+footer span {color:var(--sand)}
 
-@media(max-width:650px){
-  .nav{gap:13px;padding:13px 8px}
-  .nav a{font-size:8px;letter-spacing:1.2px}
-  .hero{min-height:88svh;padding:65px 16px 85px;background-position:center 35%}
-  .hero-inner{padding:34px 17px}
-  .hero-date{letter-spacing:2px;padding-inline:13px}
-  .count-box{min-width:76px;padding:14px 8px}
-  .count-box strong{font-size:35px}
-  .section{padding:68px 17px}
-  .photo-frame{padding:8px}
-  .event-card,.venue-card{padding:30px 18px}
+@media(max-width:650px) {
+  .nav {gap:13px;padding:13px 8px;flex-wrap:wrap}
+  .nav a {font-size:8px;letter-spacing:1.2px}
+  .hero {
+    min-height:88svh;
+    padding:65px 16px 85px;
+    background-position:center 35%;
+  }
+  .hero-inner {padding:34px 17px}
+  .hero-date {letter-spacing:2px;padding-inline:13px}
+  .count-box {min-width:76px;padding:14px 8px}
+  .count-box strong {font-size:35px}
+  .section {padding:68px 17px}
+  .photo-frame {padding:8px}
+  .event-card,.venue-card {padding:30px 18px}
 }
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="topline"></div>
 
 <nav class="nav" aria-label="Main navigation">
@@ -316,24 +456,29 @@ footer span{color:var(--sand)}
   <a href="#thanks">Thank You</a>
 </nav>
 
+<!-- FIRST SLIDE -->
 <header class="hero" id="home">
   <div class="hero-inner">
-    <div class="cross">✝</div>
+    <div class="cross" aria-hidden="true">✝</div>
     <div class="eyebrow">By the grace of God</div>
     <h1>Trisha</h1>
     <div class="amp">&</div>
     <h1>Sukanth</h1>
     <div class="hero-date">25 FEBRUARY 2027</div>
-    <div class="hero-place">Holy Matrimony · CLC Church · Vizag</div>
+    <div class="hero-place">
+      Holy Matrimony · CLC Church · Vizag
+    </div>
   </div>
   <div class="scroll-note">Scroll to explore</div>
 </header>
 
-<section class="verse">
+<!-- BIBLE VERSE -->
+<section class="verse" aria-label="Bible verse">
   <blockquote>“Love is patient, love is kind.”</blockquote>
   <p>1 Corinthians 13:4</p>
 </section>
 
+<!-- INVITATION -->
 <section class="section" id="invitation">
   <div class="section-inner">
     <div class="kicker">A blessed beginning</div>
@@ -350,25 +495,43 @@ footer span{color:var(--sand)}
   </div>
 </section>
 
-<section class="countdown-section">
+<!-- COUNTDOWN -->
+<section class="countdown-section" aria-label="Wedding countdown">
   <div class="kicker">The day is drawing near</div>
   <h2>Counting Down to Our Forever</h2>
   <div class="countdown">
-    <div class="count-box"><strong id="days">00</strong><span>Days</span></div>
-    <div class="count-box"><strong id="hours">00</strong><span>Hours</span></div>
-    <div class="count-box"><strong id="minutes">00</strong><span>Minutes</span></div>
-    <div class="count-box"><strong id="seconds">00</strong><span>Seconds</span></div>
+    <div class="count-box">
+      <strong id="days">00</strong>
+      <span>Days</span>
+    </div>
+    <div class="count-box">
+      <strong id="hours">00</strong>
+      <span>Hours</span>
+    </div>
+    <div class="count-box">
+      <strong id="minutes">00</strong>
+      <span>Minutes</span>
+    </div>
+    <div class="count-box">
+      <strong id="seconds">00</strong>
+      <span>Seconds</span>
+    </div>
   </div>
 </section>
 
+<!-- COUPLE PHOTO -->
 <section class="section couple-section" id="couple">
   <div class="section-inner">
     <div class="kicker">The couple</div>
     <h2>Meet Trisha & Sukanth</h2>
     <div class="ornament"><span>♡</span></div>
+
     <div class="photo-frame">
-      <img src="trisha-sukanth-wedding.png"
-           alt="Trisha and Sukanth together" loading="lazy">
+      <img
+        src="./image_cbf891b%20%281%29.jpg"
+        alt="Trisha and Sukanth together"
+        loading="lazy"
+      >
       <div class="photo-caption">
         <div class="script-line">Trisha & Sukanth</div>
         <p>Two hearts. One promise. A lifetime blessed by God.</p>
@@ -377,6 +540,7 @@ footer span{color:var(--sand)}
   </div>
 </section>
 
+<!-- ONLY WEDDING EVENT -->
 <section class="section wedding-section" id="wedding">
   <div class="section-inner">
     <div class="kicker">Our special day</div>
@@ -385,8 +549,9 @@ footer span{color:var(--sand)}
       Two lives, two hearts, joined together in God's love.
       We invite you to share in the joy of our wedding ceremony.
     </p>
+
     <div class="event-card">
-      <div class="event-cross">✝</div>
+      <div class="event-cross" aria-hidden="true">✝</div>
       <h3>Wedding Ceremony</h3>
       <div class="event-date">25 FEBRUARY 2027</div>
       <p>Holy Matrimony</p>
@@ -395,26 +560,33 @@ footer span{color:var(--sand)}
   </div>
 </section>
 
+<!-- VENUE AND EXACT GOOGLE MAPS LINK -->
 <section class="section venue-section" id="venue">
   <div class="section-inner">
     <div class="kicker">Join us in celebration</div>
     <h2>The Wedding Venue</h2>
+
     <div class="venue-card">
-      <div class="event-cross">✝</div>
+      <div class="event-cross" aria-hidden="true">✝</div>
       <h3>CLC Church</h3>
       <p>Visakhapatnam, Andhra Pradesh</p>
       <p>25 February 2027</p>
-      <a class="map-link"
-         href="https://www.google.com/maps/search/?api=1&query=CLC+Church+Visakhapatnam"
-         target="_blank" rel="noopener noreferrer">
-         View Church Location ↗
+
+      <a
+        class="map-link"
+        href="https://maps.app.goo.gl/uvfBptFHWppegY8P8"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View Church Location ↗
       </a>
     </div>
   </div>
 </section>
 
+<!-- THANK YOU -->
 <section class="closing" id="thanks">
-  <div class="cross">✝</div>
+  <div class="cross" aria-hidden="true">✝</div>
   <h2>Thank You</h2>
   <p>
     Thank you for being a part of our special day.
@@ -425,7 +597,9 @@ footer span{color:var(--sand)}
   <p>25 February 2027 · Vizag</p>
 </section>
 
-<footer>Trisha weds Sukanth <span>♥</span> 25 February 2027</footer>
+<footer>
+  Trisha weds Sukanth <span>♥</span> 25 February 2027
+</footer>
 
 <script>
 const weddingDate = new Date("2027-02-25T09:00:00+05:30").getTime();
@@ -446,6 +620,7 @@ function updateCountdown() {
   }
 
   units.days.textContent = Math.floor(distance / 86400000);
+
   units.hours.textContent = String(
     Math.floor((distance / 3600000) % 24)
   ).padStart(2, "0");
