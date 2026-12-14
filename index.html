@@ -1,7 +1,10 @@
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Trisha & Sukanth | Wedding Invitation</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -11,7 +14,6 @@
   --gold: #c5a46d;
   --dark: #171612;
   --cream: #f8f3e9;
-  --muted: #a99c83;
 }
 
 * {
@@ -28,8 +30,6 @@ body {
   font-family: 'Montserrat', sans-serif;
 }
 
-button { font-family: inherit; cursor: pointer; }
-
 .hero {
   min-height: 100vh;
   background:
@@ -43,7 +43,6 @@ button { font-family: inherit; cursor: pointer; }
   align-items: center;
   text-align: center;
   padding: 30px;
-  position: relative;
 }
 
 .top-label {
@@ -86,7 +85,7 @@ button { font-family: inherit; cursor: pointer; }
   padding: 15px 35px;
   letter-spacing: 3px;
   font-size: 11px;
-  transition: .3s;
+  cursor: pointer;
 }
 
 .open-btn:hover {
@@ -169,9 +168,7 @@ button { font-family: inherit; cursor: pointer; }
   gap: 30px;
 }
 
-.person {
-  padding: 35px 20px;
-}
+.person { padding: 20px; }
 
 .person img {
   width: 100%;
@@ -194,9 +191,7 @@ button { font-family: inherit; cursor: pointer; }
   margin-top: 10px;
 }
 
-.events {
-  background: #eee6d8;
-}
+.events { background: #eee6d8; }
 
 .event-grid {
   max-width: 1000px;
@@ -257,11 +252,12 @@ button { font-family: inherit; cursor: pointer; }
   letter-spacing: 2px;
 }
 
-.map-btn:hover { background: var(--gold); color: var(--dark); }
-
-.rsvp {
-  background: #eee6d8;
+.map-btn:hover {
+  background: var(--gold);
+  color: var(--dark);
 }
+
+.rsvp { background: #eee6d8; }
 
 .rsvp-form {
   max-width: 450px;
@@ -288,6 +284,7 @@ button { font-family: inherit; cursor: pointer; }
   color: white;
   border: 1px solid var(--gold);
   letter-spacing: 3px;
+  cursor: pointer;
 }
 
 footer {
@@ -322,7 +319,6 @@ footer p {
 
 <body>
 
-<!-- HERO SECTION -->
 <header class="hero">
   <div class="top-label">THE WEDDING CELEBRATION</div>
 
@@ -331,14 +327,14 @@ footer p {
   <div class="hero-line"></div>
 
   <p>TOGETHER WITH THEIR FAMILIES</p>
-  <p class="hero-date" id="heroDate">14 FEBRUARY 2027</p>
+  <p class="hero-date">25 FEBRUARY 2027</p>
 
-  <button class="open-btn" onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'})">
+  <button class="open-btn"
+    onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'})">
     EXPLORE OUR INVITATION
   </button>
 </header>
 
-<!-- INVITATION -->
 <section class="section" id="welcome">
   <div class="section-label">A BEAUTIFUL BEGINNING</div>
   <h2>We Are Getting Married</h2>
@@ -352,7 +348,6 @@ footer p {
   <div class="script">With love, Trisha & Sukanth</div>
 </section>
 
-<!-- COUNTDOWN -->
 <section class="section dark-section">
   <div class="section-label">SAVE THE DATE</div>
   <h2>Counting Every Moment</h2>
@@ -366,7 +361,6 @@ footer p {
   </div>
 </section>
 
-<!-- COUPLE -->
 <section class="section">
   <div class="section-label">THE HAPPY COUPLE</div>
   <h2>Meet The Couple</h2>
@@ -374,21 +368,20 @@ footer p {
   <div class="couple-grid">
     <div class="person">
       <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800"
-           alt="Bride photo">
+           alt="Bride sample photo">
       <h3>Trisha</h3>
       <p>THE BRIDE</p>
     </div>
 
     <div class="person">
       <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800"
-           alt="Groom photo">
+           alt="Groom sample photo">
       <h3>Sukanth</h3>
       <p>THE GROOM</p>
     </div>
   </div>
 </section>
 
-<!-- EVENTS -->
 <section class="section events">
   <div class="section-label">JOIN OUR CELEBRATIONS</div>
   <h2>Wedding Events</h2>
@@ -398,56 +391,56 @@ footer p {
     <div class="event">
       <div class="symbol">✿</div>
       <h3>Haldi Ceremony</h3>
-      <p>12 February 2027<br>10:00 AM onwards<br>[Venue name]</p>
+      <p>23 February 2027<br>10:00 AM onwards<br>[Venue to be announced]</p>
     </div>
 
     <div class="event">
       <div class="symbol">❀</div>
       <h3>Mehendi</h3>
-      <p>12 February 2027<br>4:00 PM onwards<br>[Venue name]</p>
+      <p>23 February 2027<br>4:00 PM onwards<br>[Venue to be announced]</p>
     </div>
 
     <div class="event">
       <div class="symbol">✧</div>
       <h3>Sangeet Night</h3>
-      <p>13 February 2027<br>6:00 PM onwards<br>[Venue name]</p>
+      <p>24 February 2027<br>6:00 PM onwards<br>[Venue to be announced]</p>
     </div>
 
     <div class="event">
       <div class="symbol">♡</div>
       <h3>The Wedding</h3>
-      <p>14 February 2027<br>[Wedding Muhurtham]<br>[Wedding Venue]</p>
+      <p>25 February 2027<br>[Wedding Muhurtham]<br>CLC Church, Vizag</p>
     </div>
 
     <div class="event">
       <div class="symbol">✧</div>
       <h3>Reception</h3>
-      <p>14 February 2027<br>7:00 PM onwards<br>[Reception Venue]</p>
+      <p>25 February 2027<br>[Time to be announced]<br>[Reception Venue]</p>
     </div>
 
   </div>
 </section>
 
-<!-- VENUE -->
 <section class="section venue">
   <div class="section-label">WHERE TO CELEBRATE</div>
   <h2>Find Our Venue</h2>
 
   <p class="description">
+    CLC Church, Vizag
+    <br>
     We would love to celebrate this special day with you.
-    Join us at our wedding venue and make beautiful memories.
+    Your presence will make our day unforgettable.
   </p>
 
   <p class="script">Your presence is our present</p>
 
   <a class="map-btn"
-     href="https://maps.google.com/"
-     target="_blank">
+     href="https://www.google.com/maps/search/?api=1&query=CLC+Church+Visakhapatnam"
+     target="_blank" rel="noopener">
     VIEW LOCATION
   </a>
 </section>
 
-<!-- RSVP -->
 <section class="section rsvp">
   <div class="section-label">KINDLY RESPOND</div>
   <h2>Will You Join Us?</h2>
@@ -458,6 +451,7 @@ footer p {
   </p>
 
   <form class="rsvp-form" onsubmit="sendRSVP(event)">
+
     <input type="text" id="guestName"
            placeholder="Your Name" required>
 
@@ -480,69 +474,57 @@ footer p {
 
     <button type="submit">SEND RSVP</button>
   </form>
+
+  <p id="rsvpMessage" style="margin-top:20px;font-size:12px;"></p>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <h2>Trisha & Sukanth</h2>
   <p>MADE WITH LOVE · FOREVER BEGINS HERE</p>
   <div class="hero-line"></div>
   <p>WE CAN'T WAIT TO CELEBRATE WITH YOU!</p>
+  <p>25 FEBRUARY 2027 · VIZAG</p>
 </footer>
 
 <script>
 
-// CHANGE YOUR WEDDING DATE HERE
-const weddingDate = new Date("2027-02-14T09:00:00+05:30").getTime();
+// Wedding date: 25 February 2027, 9:00 AM IST
+const weddingDate =
+  new Date("2027-02-25T09:00:00+05:30").getTime();
 
 function updateCountdown() {
-  const now = new Date().getTime();
+  const now = Date.now();
   const difference = weddingDate - now;
 
   if (difference <= 0) {
-    document.getElementById("days").innerText = "00";
-    document.getElementById("hours").innerText = "00";
-    document.getElementById("minutes").innerText = "00";
-    document.getElementById("seconds").innerText = "00";
+    ["days","hours","minutes","seconds"].forEach(id => {
+      document.getElementById(id).innerText = "00";
+    });
     return;
   }
 
   document.getElementById("days").innerText =
-    Math.floor(difference / (1000 * 60 * 60 * 24));
+    Math.floor(difference / 86400000);
 
   document.getElementById("hours").innerText =
-    Math.floor((difference / (1000 * 60 * 60)) % 24);
+    Math.floor((difference / 3600000) % 24);
 
   document.getElementById("minutes").innerText =
-    Math.floor((difference / (1000 * 60)) % 60);
+    Math.floor((difference / 60000) % 60);
 
   document.getElementById("seconds").innerText =
     Math.floor((difference / 1000) % 60);
 }
 
-setInterval(updateCountdown, 1000);
 updateCountdown();
+setInterval(updateCountdown, 1000);
 
-// RSVP DEMO
+// RSVP DEMO: No email or response storage is connected yet.
 function sendRSVP(event) {
   event.preventDefault();
 
-  const name = document.getElementById("guestName").value;
-  const phone = document.getElementById("guestPhone").value;
-  const attendance = document.getElementById("attendance").value;
-  const count = document.getElementById("guestCount").value;
-
-  const subject = encodeURIComponent("Wedding RSVP - Trisha & Sukanth");
-  const body = encodeURIComponent(
-    "Guest Name: " + name +
-    "\nPhone: " + phone +
-    "\nAttendance: " + attendance +
-    "\nNumber of Guests: " + count
-  );
-
-  // CHANGE THIS TO THE COUPLE'S EMAIL ADDRESS
-  window.location.href =
-    "mailto:your-email@example.com?subject=" + subject + "&body=" + body;
+  document.getElementById("rsvpMessage").innerText =
+    "Thank you! The RSVP form is currently a demo. Please contact the couple directly to confirm attendance.";
 }
 
 </script>
