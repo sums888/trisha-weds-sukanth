@@ -757,23 +757,8 @@
     setInterval(updateCountdown, 1000);
 
 
-    // RSVP SETTINGS
-    // Replace this with your Power Automate HTTP POST URL.
-    const EXCEL_FLOW_URL = "PASTE_YOUR_POWER_AUTOMATE_HTTP_POST_URL_HERE";
-
-
-    // Auto-increment RSVP code.
-    // This counter is stored in the visitor's browser.
-    // It is not a shared counter across different visitors.
-    function getNextRsvpCode() {
-      const storageKey = "trishaSukanthRsvpCounter";
-      let currentNumber = Number(localStorage.getItem(storageKey)) || 0;
-      currentNumber += 1;
-
-      localStorage.setItem(storageKey, currentNumber);
-
-      return "RSVP-" + String(currentNumber).padStart(4, "0");
-    }
+    // GOOGLE SHEETS CONNECTION
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyc6nPcw8xyM_t_V6gyxWUH5qLQitO2LtuO4tMoVlKibIaER6ochNUBkIFd9AYdiVDH/exec";
 
 
     // RSVP form submission
@@ -786,56 +771,38 @@
 
       if (!rsvpForm.reportValidity()) return;
 
-      if (
-        !EXCEL_FLOW_URL ||
-        EXCEL_FLOW_URL === "PASTE_YOUR_POWER_AUTOMATE_HTTP_POST_URL_HERE"
-      ) {
-        alert("Please connect your Power Automate URL before submitting RSVPs.");
-        return;
-      }
-
       submitButton.disabled = true;
       submitButton.textContent = "Submitting...";
 
-      const rsvpCode = getNextRsvpCode();
-
       const rsvpData = {
-        rsvpCode: rsvpCode,
         name: document.getElementById("guestName").value.trim(),
         phone: document.getElementById("phone").value.trim(),
         team: document.getElementById("team").value,
         foodPreference: document.getElementById("food").value,
-        additionalGuests: document.getElementById("guests").value,
-        submittedAt: new Date().toISOString(),
-        weddingDate: "25 February 2027",
-        weddingTime: "10:00 AM"
+        additionalGuests: document.getElementById("guests").value
       };
 
       try {
-        const response = await fetch(EXCEL_FLOW_URL, {
+        await fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
+          mode: "no-cors",
           headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "text/plain;charset=utf-8"
           },
           body: JSON.stringify(rsvpData)
         });
 
-        if (!response.ok) {
-          throw new Error("RSVP submission failed.");
-        }
-
         formMessage.style.display = "block";
         formMessage.innerHTML =
           "<strong>Thank You!</strong>" +
-          "Your RSVP has been submitted successfully." +
-          "<br>Your RSVP Code: <strong>" + rsvpCode + "</strong>";
+          "Your RSVP has been sent. We look forward to celebrating with you!";
 
         rsvpForm.reset();
 
       } catch (error) {
         formMessage.style.display = "block";
         formMessage.textContent =
-          "We couldn't submit your RSVP. Please try again.";
+          "Something went wrong. Please try again.";
 
         console.error("RSVP error:", error);
 
