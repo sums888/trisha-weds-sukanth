@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trisha &amp; Sukanth | Wedding Invitation</title>
+  <title>Sukanth &amp; Trisha | Wedding Invitation</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -346,7 +346,8 @@
       font-size: 14px;
     }
 
-    .map-button {
+    .map-button,
+    .calendar-button {
       display: inline-block;
       margin-top: 28px;
       padding: 13px 28px;
@@ -356,11 +357,18 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       transition: 0.3s;
+      background: transparent;
+      cursor: pointer;
     }
 
-    .map-button:hover {
+    .map-button:hover,
+    .calendar-button:hover {
       background: var(--gold);
       color: var(--dark);
+    }
+
+    .calendar-button {
+      margin-left: 10px;
     }
 
     .rsvp-section { background: var(--ivory); }
@@ -477,6 +485,7 @@
       .rsvp-form { padding: 28px 20px; }
       .couple-photo { height: 390px; }
       .verse-section { padding: 75px 8%; }
+      .calendar-button { margin-left: 0; }
     }
 
     @media (max-width: 420px) {
@@ -490,7 +499,7 @@
 <body>
 
   <nav class="navbar">
-    <a href="#home" class="brand">T & S</a>
+    <a href="#home" class="brand">S &amp; T</a>
     <ul class="nav-links">
       <li><a href="#story">Our Story</a></li>
       <li><a href="#special-day">The Wedding</a></li>
@@ -504,7 +513,7 @@
         Together with our families, we joyfully invite you to celebrate
       </p>
 
-      <h1>Trisha &amp; Sukanth</h1>
+      <h1>Sukanth &amp; Trisha</h1>
 
       <p class="hero-date">25 FEBRUARY 2027 · 10:00 AM</p>
       <a href="#special-day" class="hero-button">Join Our Celebration</a>
@@ -513,29 +522,21 @@
 
   <section class="verse-section">
     <div class="verse-mark">“</div>
-
-    <p class="verse-text">
-      Love never fails: But where there are prophecies, they will cease;
-      where there are tongues, they will be stilled; where there is
-      knowledge, it will pass away.
-    </p>
-
+    <p class="verse-text">Love never fails.</p>
     <p class="verse-reference">1 Corinthians 13:8</p>
   </section>
 
   <section class="section story-section" id="story">
     <div class="section-heading">
-      <p class="kicker">A little bit of us</p>
-      <h2>Little Bit of Us</h2>
+      <p class="kicker">A journey written in little moments</p>
     </div>
 
     <div class="story-timeline">
-
       <div class="story-item">
         <span class="story-dot"></span>
         <h3>1st Meet</h3>
         <p>
-          Our story began on February 25th when Sukanth first came to my
+          Our story began on February 25th, 2023 when Sukanth first came to my
           room for a party—the exact date we’ve now chosen to say "I do."
           Despite our hectic residency schedules, we quickly started
           stealing little moments together, finding any excuse for a
@@ -566,7 +567,6 @@
           start of our forever with you.
         </p>
       </div>
-
     </div>
   </section>
 
@@ -603,10 +603,10 @@
     <img
       class="couple-photo"
       src="./image_cbf891b%20%281%29.jpg"
-      alt="Trisha and Sukanth"
+      alt="Sukanth and Trisha"
     >
 
-    <p class="couple-caption">Trisha &amp; Sukanth</p>
+    <p class="couple-caption">Sukanth &amp; Trisha</p>
   </section>
 
   <section class="section special-day" id="special-day">
@@ -631,6 +631,15 @@
         rel="noopener noreferrer"
       >
         View Location
+      </a>
+
+      <a
+        class="calendar-button"
+        href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sukanth%20%26%20Trisha%20Wedding&dates=20270225T043000Z/20270225T073000Z&details=Join%20us%20to%20celebrate%20the%20wedding%20of%20Sukanth%20%26%20Trisha.&location=Christ%2C%20The%20Savior%20Church"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Add to Calendar
       </a>
     </div>
   </section>
@@ -710,7 +719,7 @@
   </section>
 
   <footer>
-    MADE WITH LOVE FOR <span>TRISHA &amp; SUKANTH</span>
+    MADE WITH LOVE FOR <span>SUKANTH &amp; TRISHA</span>
     <br><br>
     25 · 02 · 2027
   </footer>
@@ -758,7 +767,6 @@
     // It is not a shared counter across different visitors.
     function getNextRsvpCode() {
       const storageKey = "trishaSukanthRsvpCounter";
-
       let currentNumber = Number(localStorage.getItem(storageKey)) || 0;
       currentNumber += 1;
 
