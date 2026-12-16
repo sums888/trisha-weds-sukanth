@@ -723,12 +723,88 @@
         }
       );
 
-      message.textContent = "Thank you for your response! We are truly happy that you’ll be celebrating our special day with us. ❤️";
-message.style.fontSize = "20px";
+      message.textContent = "Thank you for your response! We are truly happy to celebrate our special day with you! ❤️";
+message.style.fontSize = "22px";
 message.style.fontWeight = "600";
 message.style.lineHeight = "1.7";
 message.style.color = "#713d35";
 message.style.marginTop = "25px";
+      // Full-screen wedding fireworks celebration
+const fireworks = document.createElement("div");
+
+fireworks.innerHTML = `
+  <div class="fireworks-overlay">
+    <div class="fireworks-message">
+      <div class="fireworks-emoji">🎆 ✨ 🎇</div>
+      <h1>Thank You!</h1>
+      <p>We're so happy to have you celebrate with us!</p>
+      <div class="fireworks-emoji">✨ ❤️ ✨</div>
+    </div>
+  </div>
+`;
+
+const style = document.createElement("style");
+
+style.textContent = `
+  .fireworks-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(20, 12, 20, 0.96);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    animation: celebrationFade 7s forwards;
+  }
+
+  .fireworks-message {
+    color: #f8dfad;
+    text-align: center;
+    padding: 25px;
+    animation: messagePop 0.8s ease-out;
+  }
+
+  .fireworks-message h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 9vw, 85px);
+    margin: 20px 0;
+  }
+
+  .fireworks-message p {
+    color: white;
+    font-size: clamp(17px, 4vw, 25px);
+    line-height: 1.6;
+  }
+
+  .fireworks-emoji {
+    font-size: clamp(35px, 8vw, 65px);
+    animation: sparkle 1s infinite alternate;
+  }
+
+  @keyframes sparkle {
+    from { transform: scale(0.8); opacity: 0.6; }
+    to { transform: scale(1.2); opacity: 1; }
+  }
+
+  @keyframes messagePop {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes celebrationFade {
+    0%, 75% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+  }
+`;
+
+document.head.appendChild(style);
+document.body.appendChild(fireworks);
+
+setTimeout(() => {
+  fireworks.remove();
+  style.remove();
+}, 7000);
       rsvpForm.reset();
 
     } catch (error) {
