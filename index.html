@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -586,7 +587,7 @@
     </div>
   </section>
 
-  <!-- UPDATED RSVP SECTION: GOOGLE FORM -->
+  <!-- CUSTOM RSVP SECTION -->
   <section class="section rsvp-section" id="rsvp">
     <div class="section-heading">
       <p class="kicker">We hope to see you there</p>
@@ -594,19 +595,59 @@
     </div>
 
     <p class="rsvp-intro">
-      Your presence would mean the world to us. Please let us know if
-      you can join our celebration.
+      Your presence would mean the world to us.
+      Please let us know if you can join our celebration.
     </p>
 
-    <a
-      href="https://docs.google.com/forms/d/e/1FAIpQLSfQY8H4QcTAflN2yNz2DgsM8lRfiL3-QhBoDVLuxPhZQjc7Mg/viewform"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="submit-button"
-      style="display:inline-block;text-decoration:none;text-align:center;"
-    >
-      Submit Your RSVP
-    </a>
+    <form id="rsvpForm" style="max-width:550px;margin:auto;">
+      <div style="margin-bottom:20px;">
+        <label for="guestName">Your Name</label>
+        <input id="guestName" name="name" type="text"
+          placeholder="Enter your full name" required
+          style="width:100%;padding:14px;margin-top:8px;border:1px solid #d5b487;background:white;">
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <label for="guestPhone">Phone Number</label>
+        <input id="guestPhone" name="phone" type="tel"
+          placeholder="Enter your phone number" required
+          style="width:100%;padding:14px;margin-top:8px;border:1px solid #d5b487;background:white;">
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <label for="guestTeam">You Are With</label>
+        <select id="guestTeam" name="team" required
+          style="width:100%;padding:14px;margin-top:8px;border:1px solid #d5b487;background:white;">
+          <option value="">Select your side</option>
+          <option value="Team Bride">Team Bride</option>
+          <option value="Team Groom">Team Groom</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <label for="foodPreference">Food Preference</label>
+        <select id="foodPreference" name="foodPreference" required
+          style="width:100%;padding:14px;margin-top:8px;border:1px solid #d5b487;background:white;">
+          <option value="">Select food preference</option>
+          <option value="Vegetarian">Vegetarian</option>
+          <option value="Non-Vegetarian">Non-Vegetarian</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:25px;">
+        <label for="additionalGuests">Additional Guests</label>
+        <input id="additionalGuests" name="additionalGuests"
+          type="number" min="0" value="0" required
+          style="width:100%;padding:14px;margin-top:8px;border:1px solid #d5b487;background:white;">
+      </div>
+
+      <button type="submit" class="submit-button" id="rsvpSubmit">
+        Submit Your RSVP
+      </button>
+
+      <p id="rsvpMessage" role="status"
+        style="margin-top:20px;text-align:center;font-size:14px;"></p>
+    </form>
   </section>
 
   <footer>
