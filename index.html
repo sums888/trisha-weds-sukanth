@@ -464,7 +464,6 @@
   </header>
 
   <section class="verse-section">
-    <div class="verse-mark">“</div>
     <p class="verse-text">Love never fails.</p>
     <p class="verse-reference">1 Corinthians 13:8</p>
   </section>
@@ -688,6 +687,55 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
   </script>
+
+<script>
+  // Send RSVP details to Google Sheets
+  const rsvpForm = document.getElementById("rsvpForm");
+
+  rsvpForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const submitButton = document.getElementById("rsvpSubmit");
+    const message = document.getElementById("rsvpMessage");
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+    message.textContent = "";
+
+    const formData = {
+      name: document.getElementById("guestName").value,
+      phone: document.getElementById("guestPhone").value,
+      team: document.getElementById("guestTeam").value,
+      foodPreference: document.getElementById("foodPreference").value,
+      additionalGuests: document.getElementById("additionalGuests").value
+    };
+
+    try {
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbyGbsLkr8W_Dm1tzs7KAauAOMMNAr6J8BpYSn1iXPE-VBXG_7_e_5FSutIbnRRoQC0X/exec",
+        {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(formData)
+        }
+      );
+
+      message.textContent = "Thank you! Your RSVP has been submitted.";
+      rsvpForm.reset();
+
+    } catch (error) {
+      message.textContent = "Submission failed. Please try again.";
+      console.error("RSVP error:", error);
+
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Submit Your RSVP";
+    }
+  });
+</script>
 
 </body>
 </html>
