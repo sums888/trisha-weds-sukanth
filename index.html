@@ -11,6 +11,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
+    /* Remove unwanted vertical line from opening slide */
+.hero {
+  border-left: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.hero::before,
+.hero::after {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
     :root {
       --dark: #211d1b;
       --dark-soft: #302723;
